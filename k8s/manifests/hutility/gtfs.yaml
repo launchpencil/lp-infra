@@ -15,4 +15,9 @@ spec:
       containers:
       - name: gtfs-backend
         image: ghcr.io/zikanwari/gtfs-backend:latest
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
         imagePullPolicy: Always

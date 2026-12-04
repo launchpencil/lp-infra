@@ -15,6 +15,11 @@ spec:
       containers:
       - name: shlink
         image: ghcr.io/shlinkio/shlink
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
         env:
           - name: DEFAULT_DOMAIN
             value: "s.zikanwari.f5.si"

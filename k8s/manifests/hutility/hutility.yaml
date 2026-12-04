@@ -16,6 +16,11 @@ spec:
       - name: hutility
         image: ghcr.io/zikanwari/hutility
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi
 
 ---
 
@@ -37,3 +42,8 @@ spec:
       - name: hutility
         image: ghcr.io/zikanwari/hutility-docs
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi

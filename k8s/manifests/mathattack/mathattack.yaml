@@ -16,6 +16,11 @@ spec:
       - name: mathattack
         image: ghcr.io/zikanwari/mathattack:number
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi
 
 ---
 
@@ -37,3 +42,8 @@ spec:
       - name: mathattack
         image: ghcr.io/zikanwari/mathattack
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi

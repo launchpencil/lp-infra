@@ -16,6 +16,11 @@ spec:
       - name: qrdrop
         image: ghcr.io/zikanwari/qrdrop
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 256Mi
+          limits:
+            memory: 1Gi
         env:
           - name: accesskey
             valueFrom:

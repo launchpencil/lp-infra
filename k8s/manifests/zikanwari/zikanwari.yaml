@@ -17,6 +17,11 @@ spec:
       - name: zikanwari-web
         image: ghcr.io/zikanwari/zikanwari:web
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 64Mi
+          limits:
+            memory: 256Mi
         env:
           - name: DB
             value: "192.168.0.3"

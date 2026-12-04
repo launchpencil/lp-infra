@@ -16,3 +16,8 @@ spec:
       - name: stress-predict
         image: ghcr.io/omzh-scitechs/high_school_stress-api:latest
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 256Mi
+          limits:
+            memory: 1Gi
