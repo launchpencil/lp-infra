@@ -102,7 +102,7 @@ spec:
         - name: zabbix-agent
           image: zabbix/zabbix-agent
           env:
-            - name: ZBX_DENYKEY
+            - name: ZBX_DENYKEY_0
               value: "system.run[*]"
             - name: ZBX_LOGREMOTECOMMANDS
               value: "1"
