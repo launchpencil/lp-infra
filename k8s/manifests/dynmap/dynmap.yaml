@@ -16,6 +16,11 @@ spec:
       containers:
         - name: dynmap-mc01
           image: registry.launchpencil.f5.si/dynmap:mc01
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           imagePullPolicy: Always
 
 ---
@@ -37,6 +42,11 @@ spec:
       containers:
         - name: dynmap-lobby
           image: registry.launchpencil.f5.si/dynmap:lobby
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           imagePullPolicy: Always
 
 ---
@@ -58,6 +68,11 @@ spec:
       containers:
         - name: dynmap-sctech
           image: registry.launchpencil.f5.si/dynmap:sctech2
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 256Mi
           imagePullPolicy: Always
 
 ---
@@ -79,6 +94,11 @@ spec:
       containers:
         - name: dynmap-ric
           image: registry.launchpencil.f5.si/dynmap:ric2
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           imagePullPolicy: Always
 ---
 apiVersion: apps/v1
@@ -99,6 +119,11 @@ spec:
       containers:
         - name: dynmap-mc02
           image: registry.launchpencil.f5.si/dynmap:mc02
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           imagePullPolicy: Always
 
 ---

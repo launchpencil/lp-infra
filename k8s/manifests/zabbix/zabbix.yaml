@@ -16,6 +16,11 @@ spec:
       containers:
       - name: zabbix-server
         image: zabbix/zabbix-server-mysql
+        resources:
+          requests:
+            memory: 512Mi
+          limits:
+            memory: 1536Mi
         volumeMounts:
         - name: snmptraps
           mountPath: /var/lib/zabbix/snmptraps
@@ -46,6 +51,11 @@ spec:
             value: "30"
       - name: zabbix-web
         image: zabbix/zabbix-web-nginx-mysql
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
         env:
           - name: DB_SERVER_HOST
             value: "192.168.0.3"
@@ -61,6 +71,11 @@ spec:
                 key: pass
       - name: zabbix-snmptraps
         image: zabbix/zabbix-snmptraps
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 256Mi
         volumeMounts:
         - name: snmptraps
           mountPath: /var/lib/zabbix/snmptraps
@@ -101,6 +116,11 @@ spec:
       containers:
         - name: zabbix-agent
           image: zabbix/zabbix-agent
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           env:
             - name: ZBX_DENYKEY_0
               value: "system.run[*]"

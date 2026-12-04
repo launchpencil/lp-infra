@@ -17,6 +17,11 @@ spec:
       containers:
       - name: task
         image: ghcr.io/sukepc0824/task:latest
+        resources:
+          requests:
+            memory: 64Mi
+          limits:
+            memory: 512Mi
         ports:
         - containerPort: 5000
         volumeMounts:

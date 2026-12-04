@@ -17,3 +17,8 @@ spec:
       - name: todo-api
         image: ghcr.io/launchpencil/todo:api
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 256Mi
