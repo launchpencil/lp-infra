@@ -17,6 +17,11 @@ spec:
       - name: zikanwari-bot
         image: ghcr.io/zikanwari/zikanwari:bot
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 64Mi
+          limits:
+            memory: 256Mi
         env:
           - name: TOKEN
             valueFrom:

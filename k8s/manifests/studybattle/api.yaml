@@ -16,6 +16,11 @@ spec:
       - name: studybattle-api
         image: ghcr.io/zikanwari/studybattle:api
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
         env:
           - name: user
             valueFrom:

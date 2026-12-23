@@ -15,6 +15,11 @@ spec:
       containers:
       - name: www
         image: phpipam/phpipam-www
+        resources:
+          requests:
+            memory: 64Mi
+          limits:
+            memory: 256Mi
         env:
           - name: TZ
             value: "Asia/Tokyo"
@@ -34,6 +39,11 @@ spec:
             value: "phpipam"
       - name: cron
         image: phpipam/phpipam-cron
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi
         env:
           - name: TZ
             value: "Asia/Tokyo"

@@ -17,3 +17,8 @@ spec:
       - name: zikanwari-app
         image: ghcr.io/zikanwari/zikanwari:app
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi

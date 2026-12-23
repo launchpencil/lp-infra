@@ -16,3 +16,8 @@ spec:
       - name: studybattle-client
         image: ghcr.io/zikanwari/studybattle:client
         imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+          limits:
+            memory: 128Mi
