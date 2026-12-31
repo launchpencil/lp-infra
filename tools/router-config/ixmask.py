@@ -15,6 +15,8 @@ X = '****'
 SECRET = {'password', 'secret-password', 'secret', 'key', 'community', 'psk', 'pre-shared-key',
           'passphrase', 'token', 'hash', 'myname', 'username', 'user', 'keyid', 'account',
           'query', 'url', 'license', 'license-key', 'credential', 'string', 'hostid'}
+# 語の一部に含む形も同じ扱い(authentication-key、message-digest-key など)
+SECRETISH = re.compile(r'passw|passphrase|secret|credential|community|token|-key$')
 ALGO = re.compile(r'^(sha\S*|md5)$')                      # ike proposal の hash sha2-256 などは残す
 # 値を残してよい命令。ここにないものは、命令の名前だけ残す
 SAFE = set('''access-list action address-family arp assignable-range auto-connect auto-negotiation bandwidth
@@ -40,7 +42,10 @@ def words(w, head):
         t, low = w[i], w[i].lower()
         nxt = w[i + 1] if i + 1 < len(w) else ''
         out.append(t if not leaky(t) else X)
-        if low in SECRET and nxt and not (low == 'hash' and ALGO.match(nxt)):
+        hot = low in SECRET or SECRETISH.search(low) or (low == 'authentication' and i > 0)
+        if low == 'service' or w[0] == 'service':          # service password-encryption は命令の名前
+            hot = False
+        if hot and nxt and not (low == 'hash' and ALGO.match(nxt)):
             return out + [X]
         i += 1
     if head == 'snmp-agent':
